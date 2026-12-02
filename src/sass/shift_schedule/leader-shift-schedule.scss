@@ -1,4 +1,3 @@
-@use 'sass:color';
 // Bootstrap 5
 @import "../bootstrap_bs5/functions";
 @import "../../../node_modules/bootstrap/scss/variables";
@@ -11,43 +10,9 @@ $lss-nav-hover-bg: #f3f7fe;
 $lss-nav-active-ink: #163e6f;
 $lss-nav-active-bg: #dbe8fb;
 $lss-nav-active-border: #759ace;
-$lss-warning-soft-bg: #fff2cc;
-$lss-warning-soft-border: #d7b869;
-$lss-warning-soft-ink: #493916;
-$lss-warning-icon-border: #7a6a3a;
-$lss-disabled-bg: #f1f3f6;
-$lss-invalid-border: #e04f1a;
-$lss-invalid-bg: #fff6f6;
-$lss-error-text: #c53030;
-$lss-row-selected-bg: #eef5ff;
-$lss-row-muted-bg: #e6e8ec;
-$lss-link-hover: #184b85;
-$lss-tooltip-bg: #19354f;
-
-:root {
-	--lss-border-subtle: #{$lss-border-subtle};
-	--lss-nav-ink: #{$lss-nav-ink};
-	--lss-nav-hover-bg: #{$lss-nav-hover-bg};
-	--lss-nav-active-ink: #{$lss-nav-active-ink};
-	--lss-nav-active-bg: #{$lss-nav-active-bg};
-	--lss-nav-active-border: #{$lss-nav-active-border};
-	--lss-warning-soft-bg: #{$lss-warning-soft-bg};
-	--lss-warning-soft-border: #{$lss-warning-soft-border};
-	--lss-warning-soft-ink: #{$lss-warning-soft-ink};
-	--lss-warning-icon-border: #{$lss-warning-icon-border};
-	--lss-disabled-bg: #{$lss-disabled-bg};
-	--lss-invalid-border: #{$lss-invalid-border};
-	--lss-invalid-bg: #{$lss-invalid-bg};
-	--lss-error-text: #{$lss-error-text};
-	--lss-row-selected-bg: #{$lss-row-selected-bg};
-	--lss-row-muted-bg: #{$lss-row-muted-bg};
-	--lss-link-hover: #{$lss-link-hover};
-	--lss-tooltip-bg: #{$lss-tooltip-bg};
-}
 
 .leader-shift-block {
 	width: 96%;
-	max-width: 100%;
 	overflow-x: hidden;
 	margin-top: 4.25rem;
 	margin-bottom: 1.5rem;
@@ -62,7 +27,7 @@ $lss-tooltip-bg: #19354f;
 	}
 
 	.leader-shift-sidenav {
-		border-right: 1px solid var(--lss-border-subtle);
+		border-right: 1px solid $lss-border-subtle;
 		padding-right: 0.75rem;
 
 		.nav-link {
@@ -70,7 +35,7 @@ $lss-tooltip-bg: #19354f;
 			align-items: center;
 			justify-content: space-between;
 			gap: 0.5rem;
-			color: var(--lss-nav-ink);
+			color: $lss-nav-ink;
 			border: 1px solid transparent;
 			border-radius: $border-radius;
 			padding: 0.5rem 0.75rem;
@@ -79,14 +44,14 @@ $lss-tooltip-bg: #19354f;
 			transition: background-color 0.15s ease, border-color 0.15s ease;
 
 			&:hover {
-				background-color: var(--lss-nav-hover-bg);
-				color: var(--lss-nav-active-ink);
+				background-color: $lss-nav-hover-bg;
+				color: $lss-nav-active-ink;
 			}
 
 			&.active {
-				color: var(--lss-nav-active-ink);
-				background-color: var(--lss-nav-active-bg);
-				border-color: var(--lss-nav-active-border);
+				color: $lss-nav-active-ink;
+				background-color: $lss-nav-active-bg;
+				border-color: $lss-nav-active-border;
 				font-weight: 600;
 			}
 
@@ -101,6 +66,41 @@ $lss-tooltip-bg: #19354f;
 		table {
 			&.leader-swap-table {
 				min-width: 1180px;
+
+				// ป้องกัน checkbox จมลงกับพื้นหลังหัวตารางและแถว พร้อมจัดกึ่งกลางช่อง
+				.custom-checkbox {
+					display: inline-block;
+					min-height: 1rem;
+					padding-left: 1rem;
+					line-height: 1;
+					vertical-align: middle;
+
+					.custom-control-label {
+						cursor: pointer;
+
+						&::before,
+						&::after {
+							top: 0;
+							left: -1rem;
+						}
+
+						&::before {
+							background-color: $white;
+							border: 1px solid $gray-400 !important;
+							box-shadow: 0 1px 2px rgba($black, 0.12);
+						}
+
+						&:hover::before {
+							border-color: $primary;
+						}
+					}
+
+					.custom-control-input:checked ~ .custom-control-label::before,
+					.custom-control-input:indeterminate ~ .custom-control-label::before {
+						background-color: $primary;
+						border-color: $primary;
+					}
+				}
 			}
 
 			&.leader-schedule-table {
@@ -110,27 +110,23 @@ $lss-tooltip-bg: #19354f;
 			tbody {
 				tr.swap-row-selected,
 				tr.swap-row-selected > td {
-					background-color: var(--lss-row-selected-bg);
+					background-color: tint-color($primary, 92%);
 				}
 
 				tr.swap-not-working,
 				tr.swap-not-working > td {
-					background-color: var(--lss-row-muted-bg);
+					background-color: $gray-200;
 					opacity: 0.85;
 				}
 			}
 		}
-
-		.dropdown-menu .dropdown-item {
-			font-size: 14px;
-		}
 	}
 
-	// การ์ดพิจารณาแลกเวรด้านบน
+	// การ์ดพิจารณาแลกเวรด้านบน (โทนสีเทาตามหน้าเดิม)
 	.swap-approval-card {
-		border: 1px solid var(--lss-warning-soft-border);
+		border: 1px solid $gray-300;
 		border-radius: $border-radius-lg;
-		background-color: $white;
+		background-color: $gray-100;
 		overflow: hidden;
 
 		.swap-approval-card-head {
@@ -140,19 +136,24 @@ $lss-tooltip-bg: #19354f;
 			justify-content: space-between;
 			gap: 0.5rem;
 			padding: 0.65rem 1rem;
-			background-color: var(--lss-warning-soft-bg);
-			border-bottom: 1px solid var(--lss-warning-soft-border);
+			background-color: $gray-200;
+			border-bottom: 1px solid $gray-300;
 		}
 
 		.swap-approval-card-title {
 			margin: 0;
 			font-size: 16px;
 			font-weight: 600;
-			color: var(--lss-warning-soft-ink);
+			color: $gray-800;
 		}
 
 		.swap-approval-card-body {
-			padding: 0.9rem 1rem;
+			padding: 0.75rem 1rem;
+			background-color: $gray-100;
+		}
+
+		.swap-approval-counter {
+			min-width: 110px;
 		}
 	}
 
@@ -161,24 +162,19 @@ $lss-tooltip-bg: #19354f;
 		resize: vertical;
 		font-size: 13px;
 
-		&:disabled {
-			background-color: var(--lss-disabled-bg);
-		}
-
 		&.is-invalid {
-			border-color: var(--lss-invalid-border);
-			background-color: var(--lss-invalid-bg);
+			background-color: tint-color($danger, 92%);
 		}
 	}
 
 	.swap-row-error {
-		color: var(--lss-error-text);
+		color: shade-color($danger, 10%);
 		font-size: 12px;
 		font-weight: 600;
 		margin-top: 0.25rem;
 	}
 
-	// คอลัมน์ผู้อนุมัติและปุ่มเปิด Tooltip
+	// คอลัมน์ผู้อนุมัติ
 	.approver-cell-list p {
 		margin: 0 0 0.2rem 0;
 		line-height: 1.4;
@@ -188,43 +184,13 @@ $lss-tooltip-bg: #19354f;
 		}
 	}
 
-	.btn-approver-legend-tip {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 18px;
-		height: 18px;
-		padding: 0;
-		margin-left: 4px;
-		border: 1px solid var(--lss-warning-icon-border);
-		border-radius: 50%;
-		background-color: $white;
-		color: var(--lss-warning-soft-ink);
-		font-family: Georgia, serif;
-		font-style: italic;
-		font-weight: 700;
-		font-size: 11px;
-		line-height: 1;
-		vertical-align: middle;
-		cursor: pointer;
-	}
-
-	.btn-approver-comment-tip {
-		display: inline-flex;
-		align-items: center;
-		gap: 2px;
-		border: 0;
-		background: transparent;
-		padding: 0 2px;
-		color: inherit;
-		font-size: inherit;
-		text-align: left;
+	.approver-comment-popover {
 		cursor: pointer;
 
 		&:hover,
 		&:focus {
 			text-decoration: underline;
-			color: var(--lss-link-hover);
+			color: $lss-nav-active-ink;
 			outline: none;
 		}
 	}
@@ -235,7 +201,7 @@ $lss-tooltip-bg: #19354f;
 
 		.leader-shift-sidenav {
 			border-right: 0;
-			border-bottom: 1px solid var(--lss-border-subtle);
+			border-bottom: 1px solid $lss-border-subtle;
 			padding-right: 0;
 			padding-bottom: 0.75rem;
 			margin-bottom: 1rem;
@@ -261,55 +227,6 @@ $lss-tooltip-bg: #19354f;
 	@include media-breakpoint-down(sm) {
 		width: 100%;
 		border-radius: 0;
-
-		.swap-approval-card .swap-approval-actions {
-			width: 100%;
-		}
-	}
-}
-
-// คอมโพเนนต์ที่ mount นอก .leader-shift-block (document.body / SweetAlert2)
-.leader-floating-tooltip {
-	position: fixed;
-	z-index: 1080;
-	max-width: 280px;
-	padding: 0.55rem 0.75rem;
-	border-radius: $border-radius-lg;
-	background-color: var(--lss-tooltip-bg);
-	color: $white;
-	font-size: 13px;
-	line-height: 1.45;
-	box-shadow: 0 6px 20px color.change($lss-tooltip-bg, $alpha: 0.32);
-	pointer-events: auto;
-
-	.tooltip-title {
-		display: block;
-		font-weight: 600;
-		margin-bottom: 0.2rem;
-	}
-
-	.tooltip-meta {
-		display: block;
-		margin-top: 0.25rem;
-		font-size: 12px;
-		opacity: 0.85;
-	}
-
-	.legend-item {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		white-space: nowrap;
-	}
-
-	.legend-icon-badge {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 18px;
-		height: 18px;
-		border-radius: 50%;
-		background-color: $white;
 	}
 }
 
