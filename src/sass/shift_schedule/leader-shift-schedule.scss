@@ -161,17 +161,6 @@ $lss-nav-active-border: #759ace;
 		min-width: 175px;
 		resize: vertical;
 		font-size: 13px;
-
-		&.is-invalid {
-			background-color: tint-color($danger, 92%);
-		}
-	}
-
-	.swap-row-error {
-		color: shade-color($danger, 10%);
-		font-size: 12px;
-		font-weight: 600;
-		margin-top: 0.25rem;
 	}
 
 	// คอลัมน์ผู้อนุมัติ
@@ -227,19 +216,5 @@ $lss-nav-active-border: #759ace;
 	@include media-breakpoint-down(sm) {
 		width: 100%;
 		border-radius: 0;
-	}
-}
-
-.leader-swap-confirm-list {
-	max-height: 220px;
-	overflow-y: auto;
-	text-align: left;
-	padding-left: 1.25rem;
-	margin-top: 0.5rem;
-	margin-bottom: 0;
-	font-size: 13px;
-
-	li {
-		margin-bottom: 0.45rem;
 	}
 }
