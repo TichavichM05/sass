@@ -107,6 +107,7 @@ $main-color: #FFEBCD;
 			thead tr {
 				&:last-of-type th{
 					border-top:none !important;
+					border-bottom: none !important;
 				}
 				th {
 					&:first-of-type{
