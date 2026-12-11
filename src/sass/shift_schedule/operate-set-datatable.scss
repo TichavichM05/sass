@@ -1,0 +1,141 @@
+@use 'sass:color';
+// Bootstrap 5
+@import "../bootstrap_bs5/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/mixins";
+
+// โทนสีเฉพาะกรณีพิเศษของหน้ากำหนดตารางเวรปฏิบัติงาน (คงชุดสีเดิมก่อนปรับปรุง)
+$operate-main-hover-bg: rgb(224, 245, 245);
+$operate-main-active-bg: rgb(215, 243, 243);
+$operate-main-active-color: #0d5a81;
+$operate-main-active-border: rgb(178, 219, 219);
+$operate-sub-bg: rgb(251, 255, 255);
+$operate-sub-color: #5f8ea5;
+$operate-sub-border: rgb(218, 237, 246);
+$operate-sub-hover-color: #2c6480;
+$operate-sub-hover-border: #aecbda;
+$operate-sub-updated-color: #b4c9dd;
+$operate-sub-updated-hover-color: #7f9cb9;
+$operate-sub-btn-primary-bg: #568ce7;
+$operate-sub-btn-primary-hover-bg: #0665d0;
+
+// สไตล์เฉพาะหน้าจัดการและกำหนดตารางเวรปฏิบัติงาน (genoperateindexset) ร่วมกับ gtw-datatable.css
+.operate-set-block {
+	@media only screen and (min-width: 1200px) {
+		.form-group-right .form-group label {
+			float: right;
+		}
+	}
+
+	.btn-sm.btn-success,.btn-sm.btn-primary {
+		font-size: 0.875rem;		
+	}
+
+	.gtw-datatable-container .table-container table.operate-set-table {
+		tbody tr td.text-xs {
+			font-size: 12px;
+			line-height: calc(1 / 0.75);
+		}
+		.dropdown {
+			.dropdown-toggle {
+				font-size: 10px;
+				font-weight: normal;
+			}
+
+			.dropdown-item {
+				font-size: 14px;
+				font-weight: normal;
+			}
+		}
+
+		.badge {
+			font-size: 90%;
+		}
+
+		// แถวหลักและแถวเวรเสริมแบบพับ/กางภายในตารางมาตรฐาน gtw-datatable
+		tbody tr.main-section {
+			cursor: pointer;
+
+			&:hover {
+				background-color: $operate-main-hover-bg !important;
+			}
+
+			&.active {
+				background-color: $operate-main-active-bg !important;
+				color: $operate-main-active-color;
+			}
+
+			&.active > td {
+				border-top: 1px solid var(--gtw-dt-border-color) !important;
+				border-bottom: 1px solid $operate-main-active-border !important;
+				border-left: none !important;
+				border-right: none !important;
+			}
+		}
+
+		tbody tr.sub-section {
+			display: none;
+
+			&.show {
+				display: table-row;
+				background-color: $operate-sub-bg !important;
+				color: $operate-sub-color;
+			}
+
+			&.show > td {
+				border-top: none !important;
+				border-bottom: 1px solid $operate-sub-border !important;
+				border-left: none !important;
+				border-right: none !important;
+			}
+
+			&.show:hover {
+				color: $operate-sub-hover-color;
+			}
+
+			&.show:hover > td {
+				border-bottom-color: $operate-sub-hover-border !important;
+			}
+
+			&.show .text-updated {
+				color: $operate-sub-updated-color;
+			}
+
+			&.show:hover .text-updated {
+				color: $operate-sub-updated-hover-color;
+			}
+
+			&.show .badge[status="Allow"],
+			&.show .assign-schedule {
+				opacity: 0.75;
+			}
+
+			&.show:hover .badge[status="Allow"],
+			&.show:hover .assign-schedule {
+				opacity: 1;
+			}
+
+			&.show .btn-primary {
+				background-color: $operate-sub-btn-primary-bg;
+			}
+
+			&.show .btn-primary:hover {
+				background-color: $operate-sub-btn-primary-hover-bg;
+			}
+
+			&.end.show > td,
+			&.end.show:hover > td {
+				border-bottom: 1px solid var(--gtw-dt-border-color) !important;
+			}
+
+			&.end.show:last-of-type > td {
+				border-bottom: none !important;
+			}
+		}
+	}
+}
+
+.tooltip > .tooltip-inner {
+	font-size: 13px;
+	max-width: 350px;
+}

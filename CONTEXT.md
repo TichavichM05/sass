@@ -113,7 +113,7 @@ npx sass src/sass/badge_style.scss dist/sass/badge_style.css --no-source-map
 | `button_minimal.scss` | ปุ่ม minimal `.btn-minimal-*` |
 | `swal_create_fsn.scss`, `modal_edit_fsn.scss`, `asset_running_fsn.scss` | งาน FSN |
 | `manage_multiple_assets.scss` | จัดการครุภัณฑ์หลายรายการ, อัปโหลดรูป, FSN Pattern, `.modern-table-gtw`, `.modal-latest-fsn-list` |
-| `shift_schedule/*` | ตารางเวร / ลายเซ็น / scheduling (รวม `shift_schedule/leader-shift-schedule.scss` สำหรับเมนูตารางเวรหัวหน้างาน และ `shift_schedule/operate-top-menu.scss` สำหรับแถบเมนูด้านบนกลุ่มหน้าตารางเวรปฏิบัติงาน) |
+| `shift_schedule/*` | ตารางเวร / ลายเซ็น / scheduling (รวม `shift_schedule/leader-shift-schedule.scss` สำหรับเมนูตารางเวรหัวหน้างาน `.leader-shift-block` และหน้าอนุมัติแลกเวรฝั่งผู้ปฏิบัติงาน `.operate-swap-approve-block`, `shift_schedule/operate-top-menu.scss` สำหรับแถบเมนูด้านบนกลุ่มหน้าตารางเวรปฏิบัติงาน และ `shift_schedule/operate-set-datatable.scss` สำหรับ DataTable หน้ากำหนดตารางเวรปฏิบัติงาน) |
 | `attach_files.scss`, `dropdown_filter.scss`, `filter_multiple_selected.scss` | UI ฟอร์ม / ตัวกรอง |
 | `table_gtw.scss`, `style_dom_pdf.scss`, `style_dom_table.pdf.scss` | ตาราง / PDF |
 | `risk.scss`, `supply.scss`, `custom.scss` | หน้าทั่วไป + ปุ่ม soft แบบเก่า |
@@ -200,4 +200,4 @@ Bootstrap CSS หลักต้องโหลดแยกจากโปรเ
 
 ---
 
-*อัปเดตล่าสุด: 2026-12-09 — เพิ่ม `shift_schedule/operate-top-menu.scss` (แถบเมนูด้านบนกลุ่มหน้าตารางเวรปฏิบัติงาน)*
+*อัปเดตล่าสุด: 2026-12-11 — เพิ่ม `shift_schedule/operate-set-datatable.scss` (DataTable หน้ากำหนดตารางเวรปฏิบัติงาน)*

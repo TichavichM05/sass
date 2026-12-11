@@ -65,6 +65,52 @@ $lss-nav-active-border: #759ace;
 
 	.gtw-datatable-container {
 		table {
+			&.leader-schedule-table {
+				min-width: 820px;
+			}
+		}
+	}
+
+	@include media-breakpoint-down(lg) {
+		width: 98%;
+		margin-top: 1.25rem;
+
+		.leader-shift-sidenav {
+			border-right: 0;
+			border-bottom: 1px solid $lss-border-subtle;
+			padding-right: 0;
+			padding-bottom: 0.75rem;
+			margin-bottom: 1rem;
+
+			.nav.flex-column {
+				flex-direction: row !important;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+			}
+
+			.nav-link {
+				flex: 1 1 auto;
+				margin-bottom: 0;
+				justify-content: center;
+			}
+		}
+
+		.leader-shift-content {
+			padding-left: 0;
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+		width: 100%;
+		border-radius: 0;
+	}
+}
+
+// สไตล์ร่วมสำหรับหน้าอนุมัติแลกเวรทั้งฝั่งหัวหน้างานและฝั่งผู้ปฏิบัติงาน
+.leader-shift-block,
+.operate-swap-approve-block {
+	.gtw-datatable-container {
+		table {
 			&.leader-swap-table {
 				min-width: 1180px;
 
@@ -104,14 +150,10 @@ $lss-nav-active-border: #759ace;
 				}
 			}
 
-			&.leader-schedule-table {
-				min-width: 820px;
-			}
-
 			tbody {
 				tr.swap-row-selected,
 				tr.swap-row-selected > td {
-					background-color: tint-color($primary, 92%);
+					background-color: color.change(tint-color($primary, 92%),$alpha: 0.4);
 				}
 
 				tr.swap-not-working,
@@ -158,6 +200,10 @@ $lss-nav-active-border: #759ace;
 		}
 	}
 
+	.swap-reason-checkbox.custom-checkbox .custom-control-label::before {
+		border: 1px solid $gray-500 !important;
+	}
+
 	.swap-row-reason {
 		min-width: 175px;
 		resize: vertical;
@@ -183,39 +229,5 @@ $lss-nav-active-border: #759ace;
 			color: $lss-nav-active-ink;
 			outline: none;
 		}
-	}
-
-	@include media-breakpoint-down(lg) {
-		width: 98%;
-		margin-top: 1.25rem;
-
-		.leader-shift-sidenav {
-			border-right: 0;
-			border-bottom: 1px solid $lss-border-subtle;
-			padding-right: 0;
-			padding-bottom: 0.75rem;
-			margin-bottom: 1rem;
-
-			.nav.flex-column {
-				flex-direction: row !important;
-				flex-wrap: wrap;
-				gap: 0.35rem;
-			}
-
-			.nav-link {
-				flex: 1 1 auto;
-				margin-bottom: 0;
-				justify-content: center;
-			}
-		}
-
-		.leader-shift-content {
-			padding-left: 0;
-		}
-	}
-
-	@include media-breakpoint-down(sm) {
-		width: 100%;
-		border-radius: 0;
 	}
 }
