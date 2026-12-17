@@ -1,0 +1,227 @@
+@use 'sass:color';
+// Bootstrap 5
+@import "../bootstrap_bs5/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/mixins";
+
+// โทนสีเฉพาะของแผงด้านข้าง (Side Drawer) และสถานะเวร On Call / Refer (Bootstrap 4.6)
+$callout-primary: #0665d0;
+$callout-highlight-bg: #eef6ff;
+$callout-oncall-tag-bg: #d97706;
+$callout-refer-tag-bg: #6d28d9;
+$callout-oncall-border: #f0a500;
+$callout-oncall-bg: #fffdf7;
+$callout-refer-border: #7a52e0;
+$callout-refer-bg: #faf8ff;
+
+$callout-status-colors: (
+	"not-recorded": #e8590c,
+	"draft": $gray-600,
+	"pending": #17a2b8,
+	"approved": #2e9e5b,
+	"rejected": $danger,
+	"virtual-not-called": #0284c7
+);
+
+// สไตล์แผงด้านข้าง (Side Drawer) และสถานะเวร On Call / Refer สำหรับหน้าสรุปเวลาผู้ใช้ (Bootstrap 4.6)
+.callout-highlight-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	background-color: $gray-100;
+	border: 1px solid $gray-300;
+	border-radius: $border-radius-sm;
+	padding: 8px 12px;
+}
+
+.callout-action-pill {
+	border-radius: 20px;
+	font-size: 12.5px;
+	padding: 4px 11px;
+	border: 1px solid $gray-300;
+	background-color: $white;
+	color: $gray-800;
+	cursor: pointer;
+	transition: all 0.15s ease;
+
+	&:hover {
+		border-color: $callout-primary;
+		color: $callout-primary;
+	}
+
+	&.is-active {
+		background-color: $callout-primary;
+		border-color: $callout-primary;
+		color: $white;
+		font-weight: 500;
+	}
+}
+
+.callout-status-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	vertical-align: middle;
+}
+
+@each $status, $color in $callout-status-colors {
+	.callout-dot-#{$status} {
+		background-color: $color;
+	}
+}
+
+.callout-dot-upcoming {
+	background-color: $gray-500;
+}
+
+.callout-badge-pill {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 500;
+	padding: 2px 8px;
+	border-radius: 10px;
+	color: $white;
+	line-height: 1.4;
+}
+
+@each $status, $color in $callout-status-colors {
+	.callout-bg-#{$status} {
+		background-color: $color;
+		color: $white;
+	}
+}
+
+.callout-bg-upcoming {
+	background-color: $gray-400;
+	color: $gray-700;
+}
+
+.callout-matrix-cell {
+	position: relative;
+	transition: box-shadow 0.15s ease, opacity 0.15s ease;
+
+	&:hover {
+		box-shadow: inset 0 0 0 2px $callout-primary;
+	}
+}
+
+.callout-cell-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 2px;
+	font-size: 10px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.callout-cell-highlighted {
+	box-shadow: inset 0 0 0 2px $callout-primary, 0 0 6px color.change($callout-primary, $alpha: 0.35);
+	background-color: $callout-highlight-bg !important;
+}
+
+.callout-cell-dimmed {
+	opacity: 0.3;
+}
+
+.callout-type-tag {
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 7px;
+	border-radius: 4px;
+	color: $white;
+	display: inline-block;
+}
+
+.callout-tag-oncall {
+	background-color: $callout-oncall-tag-bg;
+}
+
+.callout-tag-refer {
+	background-color: $callout-refer-tag-bg;
+}
+
+.callout-card-oncall {
+	border: 1px solid $callout-oncall-border;
+	border-left: 4px solid $callout-oncall-border;
+	border-radius: $border-radius-sm;
+	background-color: $callout-oncall-bg;
+}
+
+.callout-card-refer {
+	border: 1px solid $callout-refer-border;
+	border-left: 4px solid $callout-refer-border;
+	border-radius: $border-radius-sm;
+	background-color: $callout-refer-bg;
+}
+
+// แผงด้านข้าง (Side Drawer)
+.callout-side-drawer-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: color.change($black, $alpha: 0.28);
+	z-index: 1045;
+}
+
+.callout-side-drawer-panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 540px;
+	max-width: 100vw;
+	background-color: $white;
+	box-shadow: -4px 0 18px color.change($black, $alpha: 0.16);
+	z-index: 1050;
+	display: flex;
+	flex-direction: column;
+}
+
+.callout-side-drawer-header {
+	padding: 14px 18px;
+	background-color: $gray-100;
+	border-bottom: 1px solid $gray-300;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.callout-side-drawer-body {
+	padding: 16px 18px;
+	overflow-y: auto;
+	flex: 1 1 auto;
+}
+
+.callout-side-drawer-footer {
+	padding: 12px 18px;
+	background-color: $gray-100;
+	border-top: 1px solid $gray-300;
+}
+
+.callout-timeline-item {
+	border-left: 2px solid $gray-300;
+	padding-left: 10px;
+	margin-bottom: 8px;
+}
+
+@media (max-width: 767.98px) {
+	.callout-side-drawer-panel {
+		width: 100vw;
+	}
+
+	.callout-side-drawer-header,
+	.callout-side-drawer-body,
+	.callout-side-drawer-footer {
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+
+	.callout-highlight-bar {
+		padding: 8px 10px;
+	}
+}
