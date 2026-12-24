@@ -15,19 +15,21 @@ $callout-control-height: 36px;
 
 // ป้ายสถานะ: (พื้น, ตัวหนังสือ)
 $callout-status-colors: (
+	"auto": ($blue-400, $white),
 	"not-recorded": ($gray-600, $white),
-	"pending": ($yellow, #2b2300),
-	"approved": (#4f7f22, $white),
-	"rejected": ($callout-danger, $white)
+	"pending": ($warning, $white),
+	"approved": ($green-500, $white),
+	"rejected": ($red-400, $white)
 );
 
 .callout-status {
 	display: inline-block;
-	padding: 2px 4px;
-	border-radius: $border-radius-sm;
-	font-size: 12px;
-	font-weight: 400;
-	line-height: 1.3;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	white-space: nowrap;
 }
 
 @each $status, $colors in $callout-status-colors {
@@ -40,8 +42,15 @@ $callout-status-colors: (
 .callout-legend {
 	line-height: 24px;
 
+	> div {
+		display: flex;
+		align-items: flex-start;
+	}
+
 	.callout-status {
-		min-width: 58px;
+		flex: none;
+		min-width: 66px;
+		margin-top: 2px;
 		margin-right: 8px;
 		text-align: center;
 	}
@@ -55,7 +64,15 @@ $callout-status-colors: (
 .callout-month-table {
 	width: 100%;
 	min-width: 1530px;
-	table-layout: fixed;
+
+	// ช่องที่มีป้ายกว้างกว่าช่องอื่น จึงกันไม่ให้ชื่อเวรและวันที่ไม่มีป้ายหดจนอ่านหรือกดยาก
+	th:first-child {
+		min-width: 150px;
+	}
+
+	th:nth-child(n + 3) {
+		min-width: 38px;
+	}
 
 	// ตรึงชื่อเวรไว้ขณะเลื่อนดูวันที่
 	th:first-child,
@@ -67,7 +84,7 @@ $callout-status-colors: (
 	}
 
 	td.callout-cell {
-		height: 50px;
+		height: 59px;
 		padding: 0;
 		background-color: $white;
 	}
@@ -76,12 +93,13 @@ $callout-status-colors: (
 .callout-cell-btn {
 	display: block;
 	width: 100%;
-	height: 49px;
-	padding: 0;
+	height: 58px;
+	padding: 0 4px;
 	border: 0;
 	background-color: transparent;
 	color: inherit;
-	font-size: 11.5px;
+	line-height: 1.15;
+	white-space: nowrap;
 
 	&:hover {
 		box-shadow: inset 0 0 0 2px $callout-primary;
@@ -91,6 +109,22 @@ $callout-status-colors: (
 		outline: 3px solid tint-color($callout-primary, 50%);
 		outline-offset: -3px;
 	}
+}
+
+.callout-cell-type,
+.callout-cell-metric {
+	display: block;
+}
+
+.callout-cell-type {
+	margin-bottom: 2px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.callout-cell-metric {
+	color: $gray-900;
+	font-size: 10px;
 }
 
 // การ์ดเวร On Call / Refer ในหน้าต่างการลงเวลาของทั้งวัน
@@ -469,12 +503,8 @@ $callout-status-colors: (
 	.callout-month-table {
 		min-width: 0;
 
-		th:first-child {
-			width: 150px;
-		}
-
 		th:nth-child(n + 3) {
-			width: 44px;
+			min-width: 44px;
 		}
 
 		.shift-detail > div {
