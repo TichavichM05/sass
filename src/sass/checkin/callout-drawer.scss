@@ -4,18 +4,28 @@
 @import "../../../node_modules/bootstrap/scss/variables";
 @import "../../../node_modules/bootstrap/scss/mixins";
 
-// ช่องเวร On Call / Refer ในตารางเดือน และหน้าต่างบันทึกเวลาเบิก ของหน้าสรุปเวลาผู้ใช้ (หน้าจริงใช้ Bootstrap 4.6)
+// ช่องเวร On Call / Refer ในตารางเดือน และหน้าต่างบันทึกเวลาเบิก ใช้ทั้งหน้าสรุปเวลาผู้ใช้และหน้าหัวหน้า (หน้าจริงใช้ Bootstrap 4.6)
+// ตารางรอบเวลาใช้โครงของ gtw-datatable.css จึงต้องโหลดไฟล์นั้นก่อน
 $callout-primary: #0665d0;
 $callout-danger: #c0390b;
 $callout-muted: #5f6b7a;
 $callout-border: $gray-300;
 $callout-other-day-bg: #fff0c2;
 $callout-other-day-color: #5c4300;
-$callout-control-height: 36px;
+$callout-control-height: 34px;
+$callout-touch-height: 40px;
+$callout-add-bg: $green-500;
+// พื้นหลังหัวตารางของ gtw-datatable (#FFEBCD) ผสมขาวให้อ่อนลง
+$callout-requirement-bg: #fff8ed;
+$callout-unsaved-color: #8a5a00;
+// ปุ่มไอคอนตามหน้ารับเข้าครุภัณฑ์ (asset_pending_import_compact)
+$callout-icon-colors: (
+	"view": ($blue-500, #ecf3ff, $blue-200, $blue-100),
+	"delete": ($red-500, #fcefef, $red-200, $red-100)
+);
 
 // ป้ายสถานะ: (พื้น, ตัวหนังสือ)
 $callout-status-colors: (
-	"auto": ($blue-400, $white),
 	"not-recorded": ($gray-600, $white),
 	"pending": ($warning, $white),
 	"approved": ($green-500, $white),
@@ -151,6 +161,15 @@ $callout-status-colors: (
 		overflow-y: auto;
 	}
 
+	.modal-title {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px 10px;
+		font-size: 20px;
+		line-height: 1.4;
+	}
+
 	.modal-header .callout-status {
 		padding: 3px 10px;
 		font-size: 13px;
@@ -160,10 +179,39 @@ $callout-status-colors: (
 		flex-wrap: wrap;
 		justify-content: flex-start;
 		gap: 10px 32px;
+
+		> * {
+			margin: 0;
+		}
 	}
 
-	.callout-message {
-		font-size: 17px;
+	#callout_entry_subtitle {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		min-height: 26px;
+		margin-top: 4px;
+		font-size: 15px;
+	}
+
+	.callout-title-name {
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.callout-title-date {
+		color: $callout-muted;
+		font-size: 14px;
+		font-weight: 400;
+	}
+
+	.callout-shift-badge {
+		padding: 3px 8px;
+		border-radius: $border-radius-sm;
+		color: $black;
+		font-weight: 600;
+		line-height: 20px;
 	}
 
 	.callout-total-label {
@@ -185,7 +233,19 @@ $callout-status-colors: (
 		margin-left: auto;
 
 		.btn {
-			min-width: 130px;
+			min-width: 110px;
+		}
+	}
+
+	.callout-unsaved {
+		align-self: center;
+		color: $callout-unsaved-color;
+
+		&.is-warned {
+			padding: 3px 10px;
+			border-radius: $border-radius-sm;
+			background-color: $callout-other-day-bg;
+			font-weight: 600;
 		}
 	}
 
@@ -194,74 +254,30 @@ $callout-status-colors: (
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 6px 12px;
-		margin-bottom: 14px;
+		margin-bottom: 12px;
 	}
 
-	.callout-reject-reason {
-		margin-bottom: 14px;
-		padding: 10px 14px;
-		border: 1px solid tint-color($callout-danger, 60%);
-		border-radius: $border-radius-sm;
-		background-color: tint-color($callout-danger, 93%);
-	}
-
-	.callout-hint {
-		margin: 4px 0 0;
-		color: $callout-muted;
-		font-size: 14px;
+	.callout-history {
+		margin: 0 4px;
+		padding: 8px;
+		border: 1px solid $callout-primary;
+		border-top: 0;
+		border-radius: 0 0 $border-radius-sm $border-radius-sm;
+		overflow-x: auto;
 	}
 }
 
-// หน้าเดิมกำหนดเส้นขอบและจัดกลางให้ th / td ทุกตาราง จึงต้องล้างเส้นและกำหนดแนวข้อความใหม่
-.callout-round-table {
-	width: 100%;
-	border: 1px solid $callout-border;
-	font-size: 14px;
+.callout-other-day {
+	padding: 1px 5px;
+	border-radius: $border-radius-lg;
+	background-color: $callout-other-day-bg;
+	color: $callout-other-day-color;
+}
 
-	> thead th {
-		padding: 9px 10px;
-		border: 0;
-		border-bottom: 1px solid $callout-border;
-		text-align: left;
-		background-color: $gray-100;
-		font-size: 14px;
-		line-height: 1.3;
-	}
-
-	> tbody > tr > td {
-		padding: 10px;
-		border: 0;
-		border-top: 1px solid $callout-border;
-		text-align: left;
-		vertical-align: top;
-	}
-
-	.form-control {
-		height: $callout-control-height;
-		font-size: 14px;
-	}
-
-	// เว้นที่ด้านบนให้ช่องกรอกตรงแนวกับช่องเวลาที่มีวันที่อยู่เหนือช่อง
-	> tbody > .callout-round > td {
-		padding-top: 34px;
-	}
-
-	> tbody > .callout-round > .callout-cell-time {
-		padding-top: 10px;
-	}
-
-	> tbody > .callout-files-row > td {
-		padding: 0;
-		border-top: 0;
-	}
-
-	> tbody > tr > .callout-empty {
-		padding: 26px 10px;
-		text-align: center;
-	}
-
+// ตารางรอบเวลา
+.gtw-datatable-container .callout-table {
 	.callout-col-no {
-		width: 56px;
+		width: 50px;
 	}
 
 	.callout-col-hours {
@@ -269,128 +285,177 @@ $callout-status-colors: (
 	}
 
 	.callout-col-time {
-		width: 236px;
+		width: 308px;
 	}
 
 	.callout-col-files {
-		width: 116px;
+		width: 168px;
 	}
 
 	.callout-col-actions {
-		width: 150px;
+		width: 112px;
 	}
 
-	.callout-cell-no,
-	.callout-value,
-	.callout-note {
-		line-height: $callout-control-height;
+	.callout-round > td {
+		height: 46px;
+		padding: 5px 8px;
+		font-size: 14px;
 	}
 
-	.callout-note {
-		padding: 7px 0;
-		line-height: 1.6;
+	.callout-cell-note {
 		word-break: break-word;
 	}
 
-	.callout-cell-hours .form-control,
-	.callout-time .form-control {
-		padding: 6px 4px;
+	.callout-no-round {
+		padding: 26px 10px;
+		text-align: center;
+	}
+
+	.callout-files-row > td {
+		padding: 0;
+		background-color: $gray-100;
+	}
+
+	.callout-file-requirement {
+		padding: 8px 10px;
+		background-color: $callout-requirement-bg;
+		color: $gray-800;
+		text-align: center;
+	}
+
+	.form-control {
+		height: $callout-control-height;
+		padding: 4px 8px;
+		font-size: 14px;
+
+		&::placeholder {
+			color: #98a2ad;
+		}
+
+		&.is-invalid {
+			border-color: $callout-danger;
+			background-image: none;
+		}
+	}
+
+	button:focus-visible,
+	a:focus-visible {
+		outline: 3px solid tint-color($callout-primary, 50%);
+		outline-offset: 1px;
+	}
+}
+
+// หน่วยอยู่ในช่องเสมอ ไม่ให้สับสนช่องว่างกับค่าที่กรอกแล้ว
+.callout-hours-field {
+	position: relative;
+	display: block;
+
+	> span {
+		position: absolute;
+		top: 0;
+		right: 9px;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		color: $callout-muted;
+		font-size: 13px;
+		pointer-events: none;
+	}
+
+	.callout-table & .form-control {
+		padding-right: 38px;
+		padding-left: 6px;
+		text-align: right;
+	}
+}
+
+.callout-time-line {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+
+	.callout-table & .form-control {
+		flex: none;
+		width: 58px;
+		padding-right: 4px;
+		padding-left: 4px;
 		text-align: center;
 	}
 }
 
-.callout-time-pair {
-	display: flex;
-	align-items: flex-end;
-}
-
-.callout-time {
-	width: 92px;
-	text-align: center;
-}
-
-.callout-time-dash {
-	flex: none;
-	width: 22px;
-	line-height: $callout-control-height;
-	text-align: center;
-}
-
-.callout-day {
-	min-height: 20px;
-	margin-bottom: 3px;
-	color: $callout-muted;
-	font-size: 13px;
-	white-space: nowrap;
-}
-
-.callout-other-day {
-	padding: 1px 5px;
-	border-radius: 3px;
-	background-color: $callout-other-day-bg;
-	color: $callout-other-day-color;
-}
-
-.callout-error {
-	color: $callout-danger;
-	font-size: 14px;
-
-	&:not(:empty) {
-		margin-top: 4px;
-	}
-}
-
-.callout-add-btn {
-	width: 30px;
-	height: 30px;
-	margin-left: 8px;
-	padding: 0;
-	border: 1px solid $callout-primary;
-	border-radius: $border-radius-sm;
-	background-color: $white;
-	color: $callout-primary;
-	font-size: 13px;
-
-	&:hover {
-		background-color: $callout-primary;
-		color: $white;
-	}
-}
-
-.callout-icon-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 36px;
-	height: 36px;
+.callout-add-round {
+	width: 26px;
+	height: 26px;
+	margin-left: 6px;
 	padding: 0;
 	border: 0;
-	border-radius: $border-radius-sm;
-	background-color: transparent;
-	color: $gray-800;
+	border-radius: $border-radius-lg;
+	background-color: $callout-add-bg;
+	color: $white;
+	font-size: 12px;
 
 	&:hover {
-		background-color: $gray-200;
-		color: $gray-800;
-	}
-
-	&.is-danger:hover {
-		color: $callout-danger;
-	}
-
-	&.is-active {
-		background-color: tint-color($callout-primary, 90%);
-		color: $callout-primary;
+		background-color: shade-color($callout-add-bg, 20%);
 	}
 }
 
-.callout-files-btn {
-	height: 36px;
-	padding: 0 10px;
+.callout-add-round-mobile {
+	margin-top: 10px;
+	border: 1px solid $callout-add-bg;
+	background-color: $callout-add-bg;
+	color: $white;
+}
+
+.callout-actions {
+	display: inline-flex;
+	justify-content: center;
+	gap: 6px;
+
+	.btn-icon-action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		padding: 0;
+		border: 1px solid transparent;
+		border-radius: $border-radius-lg;
+		font-size: 0.85rem;
+		transition: all 0.2s ease-in-out;
+	}
+
+	@each $name, $colors in $callout-icon-colors {
+		.btn-icon-#{$name} {
+			background-color: nth($colors, 2);
+			color: nth($colors, 1);
+
+			&:hover {
+				border-color: nth($colors, 3);
+				background-color: nth($colors, 4);
+			}
+		}
+	}
+}
+
+.callout-files {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.callout-files-toggle,
+.callout-attach-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 30px;
+	padding: 0 8px;
 	border: 1px solid $gray-400;
-	border-radius: $border-radius-sm;
+	border-radius: $border-radius-lg;
 	background-color: $white;
 	color: $gray-800;
+	font-size: 13px;
 	white-space: nowrap;
 
 	&:hover,
@@ -398,102 +463,87 @@ $callout-status-colors: (
 		border-color: $callout-primary;
 		color: $callout-primary;
 	}
+}
 
-	.fa-chevron-up,
-	.fa-chevron-down {
-		margin-left: 4px;
-		font-size: 12px;
+.callout-files-toggle {
+	.file-icon {
+		font-size: 16px;
+	}
+
+	.fa {
+		font-size: 10px;
 	}
 }
 
-.callout-files-table {
-	width: 100%;
-	background-color: $gray-100;
-
-	th {
-		padding: 8px 20px;
-		border: 0;
-		border-top: 1px solid $callout-border;
-		font-size: 13px;
-		text-align: left;
-	}
-
-	td {
-		padding: 5px 20px;
-		border: 0;
-		border-top: 1px solid $callout-border;
-		text-align: left;
-		vertical-align: middle;
-	}
+.callout-attach-btn {
+	border-style: dashed;
 }
 
-.callout-file-name {
-	word-break: break-all;
-}
+.callout-file-list {
+	margin: 0;
+	padding: 4px 12px;
+	list-style: none;
 
-// คำอธิบายปุ่มไอคอน
-.callout-entry-modal [data-tip] {
-	position: relative;
+	li {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr) 80px 150px 64px;
+		gap: 10px;
+		align-items: center;
+		padding: 5px 0;
 
-	&::after {
-		position: absolute;
-		right: 0;
-		bottom: calc(100% + 6px);
-		z-index: 5;
-		padding: 4px 10px;
-		border-radius: $border-radius-sm;
-		background-color: $gray-900;
-		color: $white;
-		font-family: inherit;
-		font-size: 13px;
-		font-weight: 400;
-		line-height: 1.4;
-		white-space: nowrap;
-		pointer-events: none;
-	}
-
-	&:focus-visible::after {
-		content: attr(data-tip);
-	}
-
-	@media (hover: hover) {
-		&:hover::after {
-			content: attr(data-tip);
+		+ li {
+			border-top: 1px solid $callout-border;
 		}
 	}
-}
 
-.callout-preview {
-	position: fixed;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	z-index: 1060;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 20px;
-	background-color: color.change($black, $alpha: 0.8);
-}
-
-.callout-preview-content {
-	width: 100%;
-	max-width: 900px;
-	padding: 14px;
-	border-radius: $border-radius;
-	background-color: $white;
-
-	img {
-		display: block;
-		max-width: 100%;
-		max-height: 68vh;
-		margin: 0 auto;
+	.file-icon {
+		font-size: 20px;
+		text-align: center;
 	}
 
-	iframe {
-		width: 100%;
-		height: 68vh;
+	.callout-file-name {
+		word-break: break-all;
+	}
+
+	.callout-file-meta {
+		color: $callout-muted;
+	}
+
+	.btn-group {
+		justify-self: end;
+	}
+
+	.btn {
+		flex: none;
+		width: 30px;
+		padding: 3px 0;
+		font-size: 12px !important;
+	}
+}
+
+// หัวหน้าแก้ไขเวลาเบิก: เนื้อหาชุดเดียวกันแสดงใน swal ซ้อนบนหน้าต่างอนุมัติ
+.callout-edit-container {
+	.swal2-popup {
+		padding: 0;
+		border-radius: $border-radius;
+	}
+
+	.swal2-header {
+		display: none;
+	}
+
+	.swal2-content,
+	.swal2-html-container {
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+		color: inherit;
+		font-size: 14px;
+		line-height: 1.5;
+		text-align: left;
+	}
+
+	.modal-content {
 		border: 0;
 	}
 }
@@ -528,62 +578,81 @@ $callout-status-colors: (
 			border-radius: 0;
 		}
 
-		.callout-footer-actions {
+		.modal-footer > .callout-footer-actions {
 			flex: 1 1 100%;
-			margin-left: 0;
 
 			.btn {
-				flex: 1 1 100%;
+				flex: 1 1 0;
+				min-width: 0;
 				min-height: 42px;
 			}
 		}
+
+		.callout-unsaved {
+			flex: 1 1 100%;
+		}
+
+		.callout-history table {
+			min-width: 640px;
+		}
 	}
 
-	.callout-round-table {
-		display: block;
-		border: 0;
+	.callout-edit-container {
+		padding: 0 !important;
+
+		.swal2-popup {
+			width: 100% !important;
+			border-radius: 0;
+		}
+	}
+
+	.gtw-datatable-container .table-container .callout-table {
+		&,
+		> tbody,
+		> tfoot,
+		> tfoot > tr,
+		.callout-files-row,
+		.callout-files-row > td,
+		.callout-no-round,
+		.callout-file-requirement {
+			display: block;
+		}
 
 		> thead {
 			display: none;
 		}
 
-		> tbody,
-		> tbody > .callout-files-row,
-		> tbody > .callout-files-row > td,
-		> tbody > tr > .callout-empty {
-			display: block;
-		}
-
 		> tbody > .callout-round {
 			display: grid;
 			grid-template-columns: auto 1fr;
-			padding: 8px 0;
-			border-top: 1px solid $callout-border;
+			padding: 6px 8px;
+			border-top: 1px solid $black;
+
+			&:first-child {
+				border-top: 0;
+			}
 
 			> td {
 				grid-column: 1 / -1;
+				height: auto;
 				padding: 4px;
-				border: 0;
+				border: 0 !important;
 				text-align: left !important;
 
 				&[data-label]::before {
 					content: attr(data-label);
 					display: block;
-					margin-bottom: 4px;
+					margin-bottom: 2px;
+					color: $callout-muted;
 					font-size: 13px;
-					font-weight: 600;
 				}
-			}
-
-			> .callout-cell-time {
-				padding-top: 4px;
 			}
 
 			> .callout-cell-no {
 				grid-column: 1;
 				grid-row: 1;
 				font-weight: 600;
-				line-height: 42px;
+				line-height: $callout-touch-height;
 
 				&::before {
 					content: "รอบ ";
@@ -597,52 +666,59 @@ $callout-status-colors: (
 			}
 		}
 
-		.callout-cell-hours .form-control {
-			max-width: 150px;
+		.form-control {
+			height: $callout-touch-height;
 		}
 	}
 
-	.callout-time {
-		flex: 1;
-		width: auto;
+	.callout-hours-field {
+		max-width: 150px;
 	}
 
-	.callout-icon-btn {
-		width: 44px;
-		height: 42px;
+	.callout-time-line {
+		justify-content: flex-start;
 	}
 
-	.callout-files-table {
-		display: block;
-		margin-bottom: 12px;
+	.callout-actions .btn-icon-action,
+	.callout-files-toggle,
+	.callout-attach-btn {
+		justify-content: center;
+		min-width: $callout-touch-height;
+		height: $callout-touch-height;
+	}
 
-		thead {
-			display: none;
+	.callout-file-list {
+		li {
+			grid-template-columns: 24px minmax(0, 1fr) auto;
 		}
 
-		tbody {
-			display: block;
-		}
-
-		tr {
-			display: grid;
-			grid-template-columns: 1fr auto 96px;
-			align-items: center;
-			border-top: 1px solid $callout-border;
-		}
-
-		td {
-			padding: 4px 8px;
-			border: 0;
+		.file-icon {
+			grid-row: 1 / 3;
 		}
 
 		.callout-file-name {
-			grid-column: 1 / 3;
+			grid-column: 2;
 		}
 
-		.callout-file-actions {
+		.callout-file-meta {
+			grid-column: 2;
+			grid-row: 2;
+			font-size: 12px;
+		}
+
+		.callout-file-date {
+			justify-self: end;
+		}
+
+		.btn-group {
 			grid-column: 3;
 			grid-row: 1 / 3;
+		}
+
+		.btn {
+			width: $callout-touch-height;
+			height: $callout-touch-height;
+			line-height: 32px;
 		}
 	}
 }

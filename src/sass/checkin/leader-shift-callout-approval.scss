@@ -4,8 +4,8 @@
 @import "../../../node_modules/bootstrap/scss/variables";
 @import "../../../node_modules/bootstrap/scss/mixins";
 
-// เวร On Call / Refer บนหน้าสรุปเวลาของหัวหน้า: ปุ่มอนุมัติในตารางเดือน หน้าต่างอนุมัติ และหน้าต่างดูข้อมูลเวร (หน้าจริงใช้ Bootstrap 4.6)
-// ป้ายสถานะและตารางรอบใช้ร่วมกับ callout-drawer.scss จึงต้องโหลดไฟล์นั้นก่อน
+// เวร On Call / Refer บนหน้าสรุปเวลาของหัวหน้า: ปุ่มอนุมัติในตารางเดือน และหน้าต่างอนุมัติ (หน้าจริงใช้ Bootstrap 4.6)
+// ป้ายสถานะและหน้าต่างบันทึกเวลาเบิกใช้ร่วมกับ callout-drawer.scss จึงต้องโหลดไฟล์นั้นก่อน
 $callout-table-border: tint-color($primary, 80%);
 $callout-table-head-bg: tint-color($primary, 88%);
 $callout-round-border: #cdd9e8;
@@ -16,6 +16,7 @@ $callout-muted: #5f6b7a;
 $callout-outside-color: #9a4b00;
 $callout-approve-bg: #82b54b;
 $callout-count-bg: #e04f1a;
+$callout-saved-bg: #eef8f1;
 
 // ตารางเดือน: แถวเวร On Call / Refer สูงพอสำหรับป้ายและยอด
 .time-summary-table {
@@ -121,7 +122,8 @@ $callout-count-bg: #e04f1a;
 		font-size: 13px;
 	}
 
-	.table-container {
+	// ฟอร์มแก้ไขที่ซ้อนอยู่ในหน้าต่างนี้มี .table-container ของตัวเอง
+	.container-callout-approval .table-container {
 		height: 580px;
 		max-height: calc(100vh - 260px);
 		overflow-x: hidden;
@@ -175,6 +177,15 @@ $callout-count-bg: #e04f1a;
 		background-color: $gray-100;
 	}
 
+	.callout-group-total {
+		margin-left: 14px;
+		white-space: nowrap;
+
+		b {
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
 	.callout-group-toggle {
 		padding: 0 6px;
 		border: 0;
@@ -186,6 +197,44 @@ $callout-count-bg: #e04f1a;
 		padding: 4px 6px;
 		font-size: 12px !important;
 		white-space: nowrap;
+	}
+
+	// อนุมัติกับไม่อนุมัติคู่กันแถวบน แก้ไขเป็นปุ่มรองแถวล่าง
+	.callout-row-actions {
+		display: inline-grid;
+		grid-template-columns: 34px 34px;
+		gap: 5px;
+		justify-content: center;
+
+		.btn {
+			padding: 4px 0;
+		}
+
+		.callout-edit-btn {
+			grid-column: 1 / 3;
+			padding: 2px 0;
+			border: 1px solid $gray-400;
+			background-color: $white;
+			color: $gray-800;
+			font-size: 12px !important;
+
+			&:hover,
+			&:focus-visible {
+				border-color: $callout-link;
+				color: $callout-link;
+			}
+		}
+	}
+
+	.callout-saved-text {
+		grid-column: 1 / 3;
+		color: shade-color($green-500, 20%);
+		font-size: 11px;
+		white-space: nowrap;
+	}
+
+	.is-saved td {
+		background-color: $callout-saved-bg;
 	}
 
 	.is-done td {
@@ -279,9 +328,15 @@ $callout-count-bg: #e04f1a;
 	padding: 4px 8px;
 	background-color: $callout-round-head-bg;
 
-	b {
-		color: $gray-900;
-		font-weight: 600;
+}
+
+.callout-round-clock {
+	color: $callout-muted;
+	font-weight: 500;
+	white-space: nowrap;
+
+	.callout-other-day {
+		font-weight: 400;
 	}
 }
 
@@ -343,39 +398,6 @@ $callout-count-bg: #e04f1a;
 	}
 }
 
-// หน้าต่างดูข้อมูลเวร: ไม่มีช่องกรอก จึงไม่ต้องเว้นที่เหนือช่องเหมือนหน้าต่างบันทึกของผู้ใช้
-.callout-info-modal {
-	.callout-round-table {
-		> tbody > .callout-round > td,
-		> tbody > .callout-round > .callout-cell-time {
-			padding: 12px 10px;
-			vertical-align: middle;
-		}
-
-		.callout-cell-no {
-			line-height: inherit;
-		}
-
-		.callout-cell-note {
-			overflow-wrap: anywhere;
-			white-space: pre-line;
-		}
-
-		.callout-col-range {
-			width: 330px;
-		}
-	}
-
-	.callout-history {
-		margin: 0 4px;
-		padding: 8px;
-		border: 1px solid $callout-link;
-		border-top: 0;
-		border-radius: 0 0 $border-radius-sm $border-radius-sm;
-		overflow-x: auto;
-	}
-}
-
 // มือถือ: แต่ละรายการเรียงเป็นการ์ด ไม่ต้องเลื่อนซ้ายขวา
 @media (max-width: 767.98px) {
 	.callout-approval-modal {
@@ -403,7 +425,7 @@ $callout-count-bg: #e04f1a;
 			max-width: none !important;
 		}
 
-		.table-container {
+		.container-callout-approval .table-container {
 			height: auto;
 			min-height: 180px;
 			max-height: none;
@@ -426,6 +448,23 @@ $callout-count-bg: #e04f1a;
 			display: grid;
 			grid-template-columns: 32px 1fr;
 			border-bottom: 1px solid $callout-table-border;
+
+			td {
+				height: auto;
+			}
+		}
+
+		.callout-group-total {
+			display: block;
+			margin: 4px 0 0;
+		}
+
+		.callout-row-actions {
+			grid-template-columns: 42px 42px;
+
+			.btn {
+				min-height: 36px;
+			}
 		}
 
 		.callout-data-row {
@@ -465,14 +504,5 @@ $callout-count-bg: #e04f1a;
 			flex: 1 1 auto;
 			min-height: 42px;
 		}
-	}
-
-	.callout-info-modal .callout-round-table > tbody > .callout-round > td,
-	.callout-info-modal .callout-round-table > tbody > .callout-round > .callout-cell-time {
-		padding: 4px;
-	}
-
-	.callout-info-modal .callout-history table {
-		min-width: 640px;
 	}
 }
