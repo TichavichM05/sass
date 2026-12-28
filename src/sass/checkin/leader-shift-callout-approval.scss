@@ -13,7 +13,6 @@ $callout-round-head-bg: #f0f5fc;
 $callout-round-no-bg: #2b6cb0;
 $callout-link: #0665d0;
 $callout-muted: #5f6b7a;
-$callout-outside-color: #9a4b00;
 $callout-approve-bg: #82b54b;
 $callout-count-bg: #e04f1a;
 $callout-saved-bg: #eef8f1;
@@ -83,19 +82,6 @@ $callout-confirm-colors: (
 	font-size: 10px;
 	font-weight: 600;
 	line-height: 17px;
-}
-
-// คำเตือนนอกเวลาเวร ตัวเล็กเท่ากันทุกจุด
-.callout-outside {
-	color: $callout-outside-color;
-	font-size: 11px;
-	line-height: 1.5;
-	white-space: nowrap;
-
-	i {
-		margin-right: 3px;
-		font-size: 9px;
-	}
 }
 
 // หน้าต่างอนุมัติ จัดวางเหมือนหน้าต่างอนุมัติอุทธรณ์ (shift_appeal_button.css)

@@ -297,7 +297,7 @@ $callout-status-colors: (
 	}
 
 	.callout-col-time {
-		width: 250px;
+		width: 290px;
 	}
 
 	.callout-col-files {
@@ -406,9 +406,12 @@ $callout-status-colors: (
 	justify-content: center;
 	gap: 5px;
 
-	// วันที่หน้าเวลาเข้าว่างอยู่ ไม่ต้องเว้นระยะ
-	> span:empty {
-		display: none;
+	// วันที่อยู่คู่กับเวลาของตัวเองเสมอ แม้ขึ้นบรรทัดใหม่
+	.callout-time-side {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		white-space: nowrap;
 	}
 
 	.callout-table & .form-control {
