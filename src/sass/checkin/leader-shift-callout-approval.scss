@@ -648,42 +648,46 @@ $callout-confirm-colors: (
 	}
 }
 
-// มือถือ: แต่ละรายการเรียงเป็นการ์ด ไม่ต้องเลื่อนซ้ายขวา
-@media (max-width: 767.98px) {
-	.callout-confirm-container .swal2-actions .btn {
-		flex: 1;
-		min-height: 44px;
+// จอคอมพิวเตอร์ขนาดเล็กและแท็บเล็ต: Bootstrap จำกัดหน้าต่างไว้ 800px และ 500px ตารางจึงล้น
+@media (min-width: 768px) and (max-width: 1199.98px) {
+	.callout-approval-modal .modal-dialog {
+		max-width: calc(100vw - 48px);
 	}
+}
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
 	.callout-approval-modal {
-		padding-right: 0 !important;
-
-		.modal-dialog {
-			max-width: none;
-			margin: 0;
+		.container-callout-approval .table-container .callout-col-action {
+			padding-right: 2px;
+			padding-left: 2px;
 		}
 
-		.modal-content {
-			min-height: 100vh;
-			border: 0;
-			border-radius: 0;
+		.callout-row-actions {
+			grid-template-columns: 32px 32px;
+			gap: 4px;
+		}
+	}
+}
+
+// แท็บเล็ตและมือถือ: แต่ละรายการเรียงเป็นการ์ด ไม่ต้องเลื่อนซ้ายขวา
+@media (max-width: 991.98px) {
+	.callout-approval-modal {
+		// ตัวกรองอยู่ใต้ปุ่มสลับรายการเสมอ ไม่ว่าจะเลือกตัวกรองไว้กี่ตัว
+		.modal-header > .d-flex {
+			flex: 1;
+			min-width: 0;
 		}
 
+		// ปลั๊กอินตัวกรองจำกัดช่องค้นหาไว้ 150px
 		#callout_filter_form,
 		#callout_filter_form .filter-search-box,
 		#callout_filter_form .filter-search-box input[type="search"] {
 			width: 100%;
-		}
-
-		// ปลั๊กอินตัวกรองจำกัดช่องค้นหาไว้ 150px
-		#callout_filter_form .filter-search-box input[type="search"] {
 			max-width: none !important;
 		}
 
 		.container-callout-approval .table-container {
-			height: auto;
 			min-height: 180px;
-			max-height: none;
 
 			table,
 			tbody {
@@ -709,11 +713,6 @@ $callout-confirm-colors: (
 			}
 		}
 
-		.callout-group-total {
-			display: block;
-			margin: 4px 0 0;
-		}
-
 		.callout-row-actions {
 			grid-template-columns: 42px 42px;
 
@@ -724,9 +723,64 @@ $callout-confirm-colors: (
 
 		.callout-data-row {
 			display: grid;
-			grid-template-columns: 32px 1fr auto;
 			padding: 6px 4px;
 			border-bottom: 1px solid $callout-table-border;
+		}
+	}
+}
+
+// แท็บเล็ต: แถวบนเป็นผู้ยื่น เวร ไฟล์ และปุ่ม แถวล่างเป็นรอบเวลากับค่าตอบแทน
+@media (min-width: 768px) and (max-width: 991.98px) {
+	.callout-approval-modal {
+		.callout-data-row {
+			grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) 72px 112px;
+		}
+
+		.callout-col-rounds {
+			grid-column: 1 / 4;
+			grid-row: 2;
+		}
+
+		.callout-col-amount {
+			grid-column: 4 / 6;
+			grid-row: 2;
+		}
+	}
+}
+
+// มือถือ: หน้าต่างเต็มจอ
+@media (max-width: 767.98px) {
+	.callout-confirm-container .swal2-actions .btn {
+		flex: 1;
+		min-height: 44px;
+	}
+
+	.callout-approval-modal {
+		padding-right: 0 !important;
+
+		.modal-dialog {
+			max-width: none;
+			margin: 0;
+		}
+
+		.modal-content {
+			min-height: 100vh;
+			border: 0;
+			border-radius: 0;
+		}
+
+		.container-callout-approval .table-container {
+			height: auto;
+			max-height: none;
+		}
+
+		.callout-group-total {
+			display: block;
+			margin: 4px 0 0;
+		}
+
+		.callout-data-row {
+			grid-template-columns: 32px 1fr auto;
 		}
 
 		.callout-col-person {
