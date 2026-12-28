@@ -114,7 +114,7 @@ npx sass src/sass/badge_style.scss dist/sass/badge_style.css --no-source-map
 | `swal_create_fsn.scss`, `modal_edit_fsn.scss`, `asset_running_fsn.scss` | งาน FSN |
 | `manage_multiple_assets.scss` | จัดการครุภัณฑ์หลายรายการ, อัปโหลดรูป, FSN Pattern, `.modern-table-gtw`, `.modal-latest-fsn-list` |
 | `shift_schedule/*` | ตารางเวร / ลายเซ็น / scheduling (รวม `shift_schedule/leader-shift-schedule.scss` สำหรับเมนูตารางเวรหัวหน้างาน `.leader-shift-block` และหน้าอนุมัติแลกเวรฝั่งผู้ปฏิบัติงาน `.operate-swap-approve-block`, `shift_schedule/operate-top-menu.scss` สำหรับแถบเมนูด้านบนกลุ่มหน้าตารางเวรปฏิบัติงาน และ `shift_schedule/operate-set-datatable.scss` สำหรับ DataTable หน้ากำหนดตารางเวรปฏิบัติงาน) |
-| `checkin/*` | ลงเวลาปฏิบัติงาน (`checkin/callout-drawer.scss` ป้ายเวร On Call / Refer ในตารางเดือนและหน้าต่างบันทึกเวลาเบิก หน้าสรุปเวลาผู้ใช้ `checkin/leader-shift-callout-approval.scss` ปุ่มอนุมัติในตารางเดือน หน้าต่างอนุมัติ และฟอร์มแก้ไขเวลาเบิกใน swal หน้าสรุปเวลาหัวหน้า (โหลดหลัง CSS ของ `callout-drawer.scss`) และ `checkin/operate-callout-config.scss` หน้าตั้งค่ากติกาค่าตอบแทนเวร On Call / Refer สำหรับผู้ดูแลระบบ) |
+| `checkin/*` | ลงเวลาปฏิบัติงาน (`checkin/callout-drawer.scss` ป้ายเวร On Call / Refer ในตารางเดือนและหน้าต่างบันทึกเวลาเบิก หน้าสรุปเวลาผู้ใช้ `checkin/leader-shift-callout-approval.scss` ปุ่มอนุมัติในตารางเดือน หน้าต่างอนุมัติ กล่องยืนยัน และฟอร์มแก้ไขเวลาเบิกใน swal หน้าสรุปเวลาหัวหน้า (โหลดหลัง CSS ของ `callout-drawer.scss`) และ `checkin/operate-callout-config.scss` หน้าตั้งค่ากติกาค่าตอบแทนเวร On Call / Refer สำหรับผู้ดูแลระบบ) |
 | `attach_files.scss`, `dropdown_filter.scss`, `filter_multiple_selected.scss` | UI ฟอร์ม / ตัวกรอง |
 | `table_gtw.scss`, `style_dom_pdf.scss`, `style_dom_table.pdf.scss` | ตาราง / PDF |
 | `risk.scss`, `supply.scss`, `custom.scss` | หน้าทั่วไป + ปุ่ม soft แบบเก่า |
@@ -201,4 +201,4 @@ Bootstrap CSS หลักต้องโหลดแยกจากโปรเ
 
 ---
 
-*อัปเดตล่าสุด: 2026-12-25 — ปรับ `checkin/callout-drawer.scss` และ `checkin/leader-shift-callout-approval.scss` ให้หน้าผู้ใช้และหน้าหัวหน้าใช้หน้าต่างบันทึกเวลาเบิกชุดเดียวกัน*
+*อัปเดตล่าสุด: 2026-12-28 — เพิ่มกล่องยืนยันอนุมัติ/ไม่อนุมัติใน `checkin/leader-shift-callout-approval.scss` และตัดไอคอนชนิดไฟล์ออกจากปุ่มไฟล์ใน `checkin/callout-drawer.scss`*

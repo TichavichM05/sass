@@ -466,10 +466,6 @@ $callout-status-colors: (
 }
 
 .callout-files-toggle {
-	.file-icon {
-		font-size: 16px;
-	}
-
 	.fa {
 		font-size: 10px;
 	}
@@ -503,6 +499,7 @@ $callout-status-colors: (
 
 	.callout-file-name {
 		word-break: break-all;
+		text-align: left;
 	}
 
 	.callout-file-meta {
