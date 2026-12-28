@@ -285,7 +285,7 @@ $callout-status-colors: (
 	}
 
 	.callout-col-time {
-		width: 308px;
+		width: 210px;
 	}
 
 	.callout-col-files {
@@ -299,7 +299,7 @@ $callout-status-colors: (
 	.callout-round > td {
 		height: 46px;
 		padding: 5px 8px;
-		font-size: 14px;
+		font-size: 13px;
 	}
 
 	.callout-cell-note {
@@ -366,6 +366,24 @@ $callout-status-colors: (
 		padding-right: 38px;
 		padding-left: 6px;
 		text-align: right;
+	}
+}
+
+// เวลาเข้า-ออกอยู่บน วันที่ตัวเล็กอยู่ใต้เวลา
+.callout-clock {
+	color: $gray-900;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.callout-time-date {
+	display: block;
+	color: $callout-muted;
+	font-size: 11px;
+	line-height: 1.3;
+
+	&.is-other-day {
+		color: $callout-other-day-color;
 	}
 }
 

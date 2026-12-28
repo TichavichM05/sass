@@ -29,13 +29,51 @@ $callout-confirm-colors: (
 .time-summary-table {
 	min-width: 1530px;
 
+	// ช่องที่มีป้ายไม่ดันคอลัมน์ชื่อให้แคบกว่านี้
+	.person-name-col {
+		width: 200px;
+		min-width: 200px;
+	}
+
+	// เว้นที่ให้ลูกศรแสดง/ซ่อนเวร ไม่ให้ทับชื่อ
+	.person-name-cell {
+		padding-right: 30px;
+	}
+
+	.shift-detail-time {
+		margin-top: 2px;
+		color: $callout-muted;
+		font-size: 12px;
+		white-space: nowrap;
+	}
+
+	.shift-detail .badge-dark {
+		font-size: 10px;
+		font-weight: 500;
+	}
+
 	tr.callout-row td {
-		height: 59px;
+		height: 52px;
 		background-color: $white;
 	}
 
 	tr.callout-row td.callout-cell {
 		padding: 0;
+	}
+
+	// ตัวอักษรในช่องเวรเล็กกว่าหน้าผู้ใช้ เพื่อให้ช่องแคบลงและเหลือที่ให้ชื่อ
+	.callout-cell-btn {
+		height: 52px;
+		padding: 0 2px;
+
+		.callout-cell-type {
+			font-size: 11px;
+		}
+
+		.callout-status {
+			padding: 1px 5px;
+			font-size: 10px;
+		}
 	}
 }
 
@@ -92,6 +130,45 @@ $callout-confirm-colors: (
 	#callout_filter_form .filter-search-box input[type="search"] {
 		width: 185px;
 		font-size: 14px;
+	}
+
+	// รายชื่อเวรในตัวกรอง: สี ชื่อ และเวลา แบ่งกลุ่มตามประเภท
+	// ปลั๊กอินตัวกรองกำหนด .dropdown-item ไว้ถึง 4 ชั้น จึงต้องระบุให้มากกว่า
+	.dropdown-filter .dropdown-item-container .callout-shift-group .dropdown-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		white-space: normal;
+	}
+
+	.callout-shift-group-title {
+		padding: 8px 12px 2px;
+		color: $callout-muted;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.callout-shift-dot {
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+		margin-right: 8px;
+		border: 1px solid rgba($black, 0.45);
+		border-radius: 50%;
+		vertical-align: -1px;
+	}
+
+	.callout-shift-time {
+		flex: none;
+		color: $callout-muted;
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.callout-shift-empty {
+		padding: 14px 12px;
+		color: $callout-muted;
 	}
 
 	#callout_history_button {
@@ -566,6 +643,41 @@ $callout-confirm-colors: (
 	label {
 		margin-bottom: 6px;
 		font-weight: 500;
+	}
+}
+
+// จอคอมพิวเตอร์: ขยายหน้าต่างให้ตัวกรองอยู่บรรทัดเดียว ถ้าเลือกค่าที่ชื่อยาวให้ย่อข้อความในปุ่มแทนการขึ้นบรรทัดใหม่
+@media (min-width: 1200px) {
+	.callout-approval-modal {
+		.modal-dialog {
+			width: calc(100vw - 48px);
+			max-width: 1560px;
+		}
+
+		.modal-header > .d-flex,
+		#callout_filter_form .dropdown-filter-container,
+		#callout_filter_form .filter-search-result {
+			flex-wrap: nowrap !important;
+			min-width: 0;
+		}
+
+		.callout-view-switcher,
+		#callout_filter_form .filter-search-box {
+			flex: none;
+		}
+
+		#callout_filter_form,
+		#callout_filter_form .dropdown-filter,
+		#callout_filter_form .dropdown-filter-selected .dropdown-toggle {
+			min-width: 0;
+		}
+
+		// ย่อเฉพาะกลุ่มภารกิจ กลุ่มงาน และหน่วยงานที่ชื่อยาว ปุ่มอื่นสั้นอยู่แล้ว ย่อแล้วอ่านไม่ออก
+		@each $filter-id in year, month, shift_type_key, shift_id {
+			#callout_filter_form .dropdown-filter[filter-id="#{$filter-id}"] {
+				flex: none;
+			}
+		}
 	}
 }
 
