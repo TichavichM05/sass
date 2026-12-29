@@ -1,0 +1,134 @@
+@use 'sass:color';
+// Bootstrap 5
+@import "../bootstrap_bs5/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/mixins";
+
+// หน้ากำหนดเวร /admin/admin_operate/setupoperatejob (หน้าจริงใช้ Bootstrap 4.6)
+// ตารางใช้สไตล์กลางจาก gtw_datatable.scss จึงต้องโหลดไฟล์นั้นก่อน
+$job-list-font-size: 13px;
+
+.operate-job-list-page {
+	.list-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 16px;
+		margin-bottom: 12px;
+	}
+
+	.gtw-datatable-container {
+		--gtw-dt-th-font-size: #{$job-list-font-size};
+
+		thead th {
+			line-height: 1.35;
+			text-align: center !important;
+
+			&.th-wrap {
+				white-space: normal !important;
+			}
+		}
+
+		.table-container thead tr:first-child th {
+			border-top: 0 !important;
+		}
+
+		table.dataTable tbody td {
+			padding: 6px;
+			font-size: $job-list-font-size;
+
+			// styledis.css บังคับ td ทั้งระบบเป็น 13px ด้วย !important
+			&.text-xs {
+				font-size: 12px !important;
+				line-height: calc(1 / 0.75);
+			}
+
+			.text-1xs {
+				font-size: 11px;
+				line-height: calc(1 / 0.7);
+			}
+
+			.btn {
+				font-size: $job-list-font-size;
+			}
+		}
+	}
+
+	.job-name {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	.job-color {
+		flex: 0 0 14px;
+		height: 14px;
+		border: 1px solid rgba($black, 0.25);
+		border-radius: $border-radius-pill;
+	}
+
+	// เวรคู่ 2 บรรทัด: สี ชื่อ | ประเภท และ ช่วงเวลา จำนวนเงิน
+	.pair-line {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		white-space: nowrap;
+
+		+ .pair-line {
+			gap: 8px;
+			margin-top: 2px;
+		}
+
+		.job-color {
+			flex-basis: 12px;
+			height: 12px;
+		}
+	}
+
+	.pair-separator {
+		color: $gray-500;
+	}
+
+	// ตัวเลขทุกแถวตรงแนวกัน
+	.pay-number,
+	.pay-amount {
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.pay-number .text-muted {
+		font-weight: 400;
+	}
+
+	.pay-lines {
+		display: grid;
+		grid-template-columns: 54px minmax(126px, 1fr);
+		gap: 2px 6px;
+		align-items: baseline;
+		white-space: nowrap;
+	}
+
+	.pay-amount {
+		text-align: right;
+	}
+
+	// จอแคบ: ยึดเมนูตัวกรองกับแถวตัวกรองทั้งแถว ไม่ให้ล้นขอบจอ
+	@media (max-width: 768px) {
+		.filter-search-result {
+			position: relative;
+		}
+
+		.dropdown-filter {
+			position: static;
+
+			.dropdown-menu {
+				max-width: 100%;
+			}
+
+			.dropdown-menu .dropdown-search-input {
+				min-width: 0;
+			}
+		}
+	}
+}
